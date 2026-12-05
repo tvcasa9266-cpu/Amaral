@@ -1,0 +1,1844 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Amaral Essências — Catálogo & Pedidos</title>
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3ECE1;
+      --gold: #B8860B;
+      --gold-dark: #9A6B19;
+      --gold-light: #DFC382;
+      --espresso: #2C221E;
+      --espresso-muted: #6B5B53;
+      --border: #E8DFD3;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1EBE5D;
+      --danger: #C53030;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-full: 999px;
+      --shadow-sm: 0 2px 8px rgba(44, 34, 30, 0.05);
+      --shadow-md: 0 8px 24px rgba(44, 34, 30, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--espresso);
+      line-height: 1.45;
+      padding-bottom: 96px;
+      overflow-x: hidden;
+    }
+
+    /* ================= CABEÇALHO ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 246, 240, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+    }
+
+    .monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2C221E 0%, #44352E 100%);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: #E5C158;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--espresso);
+      color: #FAF6F0;
+      border: 1px solid rgba(184, 134, 11, 0.4);
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .cart-top-btn:active {
+      transform: scale(0.96);
+    }
+
+    .badge-count {
+      background: var(--gold);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Busca */
+    .search-wrap {
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 10px 16px 10px 38px;
+      font-size: 14px;
+      color: var(--espresso);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--gold-dark);
+      pointer-events: none;
+    }
+
+    /* Navegação de Categorias */
+    .tabs-bar {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+    }
+
+    .tabs-scroll {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--espresso-muted);
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--espresso);
+      color: #FAF6F0;
+      border-color: var(--espresso);
+    }
+
+    /* ================= CONTAINER PRINCIPAL ================= */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Banner Hero Compacto */
+    .hero-banner {
+      background: linear-gradient(135deg, #2C221E 0%, #3E302A 100%);
+      color: #FAF6F0;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 1px solid rgba(184, 134, 11, 0.35);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #E5C158;
+    }
+
+    .hero-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.25;
+      color: #FFFFFF;
+      margin-top: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      color: rgba(250, 246, 240, 0.8);
+      margin-top: 4px;
+    }
+
+    /* Filtro de Marcas */
+    .brands-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .brands-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .brand-pill {
+      white-space: nowrap;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--espresso-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .brand-pill.active {
+      background: var(--gold);
+      color: #FFF;
+      border-color: var(--gold);
+    }
+
+    /* Barra de ADM (Aparece quando desbloqueado) */
+    .adm-bar {
+      display: none;
+      background: #FFFDF7;
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .adm-bar.visible {
+      display: block;
+    }
+
+    .adm-bar-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .adm-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .adm-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--espresso);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FFF;
+      border-color: var(--gold);
+    }
+
+    .btn-danger {
+      background: #FFF5F5;
+      color: var(--danger);
+      border-color: #FEB2B2;
+    }
+
+    .adm-phone-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .adm-phone-row label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .adm-phone-row input {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      width: 175px;
+    }
+
+    /* Cabeçalho da Lista */
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .list-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .list-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--espresso-muted);
+      background: var(--bg-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    /* ================= GRID DE PRODUTOS ================= */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .products-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .card.sold-out {
+      opacity: 0.78;
+    }
+
+    .card-media {
+      position: relative;
+      height: 145px;
+      background: linear-gradient(180deg, #F5EDE2 0%, #FAF6F0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--espresso);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+    }
+
+    .sold-out-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 34, 30, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sold-out-badge span {
+      background: var(--danger);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .card-vol {
+      font-size: 11px;
+      color: var(--espresso-muted);
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .card-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(184, 134, 11, 0.45);
+      background: var(--bg-cream);
+      color: var(--espresso);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .add-btn:hover {
+      background: var(--espresso);
+      color: #FAF6F0;
+      border-color: var(--espresso);
+    }
+
+    .add-btn:disabled {
+      background: #ECE8E2;
+      color: #9A8F88;
+      border-color: #DCD6CD;
+      cursor: not-allowed;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--espresso);
+      color: #FAF6F0;
+      border-radius: var(--radius-md);
+      padding: 4px;
+    }
+
+    .qty-stepper button {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFF;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-stepper button.plus {
+      background: var(--gold);
+    }
+
+    .qty-stepper span {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Controles ADM dentro do Card */
+    .card-adm-controls {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--gold);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .card-adm-controls button {
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      cursor: pointer;
+    }
+
+    /* ================= BARRA FLUTUANTE INFERIOR ================= */
+    .floating-cart {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 520px;
+      margin: 0 auto;
+      z-index: 35;
+      background: var(--espresso);
+      color: #FAF6F0;
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+    }
+
+    .floating-cart.visible {
+      display: flex;
+    }
+
+    /* ================= DRAWER DO CARRINHO ================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 34, 30, 0.6);
+      z-index: 40;
+      display: none;
+    }
+
+    .backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-cream);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease-out;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.2);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: var(--espresso);
+      color: #FAF6F0;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(184, 134, 11, 0.4);
+    }
+
+    .drawer-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-sub {
+      font-size: 12px;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-item-actions button {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .checkout-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkout-box h4 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      font-size: 14px;
+      color: var(--espresso);
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--gold);
+    }
+
+    .drawer-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #FFF;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-btn:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    /* ================= MODAIS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 34, 30, 0.65);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+    }
+
+    /* Rodapé */
+    footer {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--espresso-muted);
+    }
+
+    .adm-trigger {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--espresso-muted);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 70;
+      background: var(--espresso);
+      color: #FAF6F0;
+      border-left: 4px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CABEÇALHO ================= -->
+  <header>
+    <div class="header-inner">
+      <div class="top-bar">
+        <button class="brand-btn" onclick="resetFilters()">
+          <div class="monogram">AE</div>
+          <div>
+            <div class="brand-title">AMARAL ESSÊNCIAS</div>
+            <div class="brand-sub">Perfumes • Cosméticos • Presentes</div>
+          </div>
+        </button>
+
+        <div class="header-actions">
+          <button class="cart-top-btn" onclick="openCart()">
+            <span>Sacola</span>
+            <span class="badge-count" id="topBadge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar perfume, marca ou produto (ex: Luna, Malbec, Natura)..."
+          oninput="handleSearch(this.value)"
+        />
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <div class="tabs-scroll" id="categoryTabs"></div>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main class="container">
+    <!-- Banner -->
+    <section class="hero-banner">
+      <div>
+        <div class="hero-tag">Catálogo Digital Oficial</div>
+        <h1 class="hero-title">Escolha suas fragrâncias favoritas e peça pelo WhatsApp</h1>
+        <p class="hero-desc">Adicione os itens na sacola, informe seu bairro e rua e envie seu pedido pronto em segundos.</p>
+      </div>
+    </section>
+
+    <!-- Painel ADM (visível apenas após senha 310424) -->
+    <section class="adm-bar" id="admBar">
+      <div class="adm-bar-header">
+        <div class="adm-title">Painel do Administrador (Ativo)</div>
+        <div class="adm-actions-group">
+          <button class="btn-sm btn-gold" onclick="openProductModal()">+ Novo Produto</button>
+          <button class="btn-sm" onclick="exportBackup()">Salvar Backup</button>
+          <button class="btn-sm" onclick="triggerImport()">Restaurar Backup</button>
+          <button class="btn-sm btn-danger" onclick="logoutAdm()">Sair do ADM</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importBackup(event)" />
+        </div>
+      </div>
+      <div class="adm-phone-row">
+        <label for="admPhoneInput">WhatsApp da Loja:</label>
+        <input type="tel" id="admPhoneInput" placeholder="5581997957898" />
+        <button class="btn-sm btn-gold" onclick="savePhone()">Atualizar Número</button>
+        <span style="font-size:11px; color:var(--espresso-muted);">Use 55 + DDD + Número (somente dígitos).</span>
+      </div>
+    </section>
+
+    <!-- Filtro de Marcas -->
+    <div class="brands-row" id="brandPills"></div>
+
+    <!-- Cabeçalho da Seção -->
+    <div class="list-header">
+      <h2 class="list-title" id="sectionTitle">Todos os Produtos</h2>
+      <span class="list-count" id="itemsCounter">72 itens</span>
+    </div>
+
+    <!-- Grade de Produtos -->
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- Estado Vazio -->
+    <div class="empty-box" id="emptyBox" style="display:none;">
+      <p style="font-weight:700; font-size:16px;">Nenhum produto encontrado</p>
+      <p style="font-size:13px; color:var(--espresso-muted); margin-top:4px;">Tente pesquisar por outro nome ou limpar os filtros.</p>
+      <button class="btn-sm btn-gold" style="margin-top:12px;" onclick="resetFilters()">Mostrar Todos</button>
+    </div>
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer>
+    <span>© Amaral Essências — Perfumes, Cosméticos e Presentes</span>
+    <button class="adm-trigger" onclick="handleAdmButton()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span id="admFooterText">Área do ADM</span>
+    </button>
+  </footer>
+
+  <!-- ================= BARRA FLUTUANTE DA SACOLA ================= -->
+  <div class="floating-cart" id="floatingCart" onclick="openCart()">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span class="badge-count" id="floatBadge">0</span>
+      <span style="font-weight:700; font-size:14px;">Ver Sacola de Pedido</span>
+    </div>
+    <span style="font-weight:800; font-size:15px; color:#E5C158;" id="floatTotal">R$ 0,00</span>
+  </div>
+
+  <!-- ================= DRAWER DO CARRINHO ================= -->
+  <div class="backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Sacola de compras">
+    <div class="drawer-header">
+      <h3>Sua Sacola</h3>
+      <button class="close-btn" onclick="closeCart()" aria-label="Fechar">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartItemsContainer"></div>
+
+      <div class="checkout-box" id="checkoutBox" style="display:none;">
+        <h4>Informações para Entrega</h4>
+        <div class="field">
+          <label for="custName">Seu Nome (opcional)</label>
+          <input type="text" id="custName" placeholder="Ex: Maria Silva" />
+        </div>
+        <div class="field">
+          <label for="custNeighborhood">Bairro *</label>
+          <input type="text" id="custNeighborhood" placeholder="Digite seu bairro" required />
+        </div>
+        <div class="field">
+          <label for="custStreet">Rua e Número *</label>
+          <input type="text" id="custStreet" placeholder="Ex: Rua das Flores, nº 120" required />
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter" style="display:none;">
+      <div class="total-row">
+        <span style="font-size:14px; color:var(--espresso-muted); font-weight:600;">Total estimado:</span>
+        <span style="font-size:20px; font-weight:800; font-family:Georgia, serif;" id="drawerTotal">R$ 0,00</span>
+      </div>
+      <button class="whatsapp-btn" onclick="sendOrderWhatsApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Enviar Pedido no WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MODAL SENHA ADM ================= -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Acesso Restrito ADM</h3>
+        <button class="close-btn" style="background:var(--bg-soft); color:var(--espresso);" onclick="closeLoginModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--espresso-muted); margin-bottom:12px;">
+        Digite a senha do administrador para editar preços, fotos, disponibilidade e o WhatsApp da loja.
+      </p>
+      <form onsubmit="verifyAdmPassword(event)">
+        <div class="field" style="margin-bottom:12px;">
+          <input type="password" id="admPassInput" inputmode="numeric" placeholder="Senha do ADM" style="text-align:center; font-size:18px; font-weight:700; letter-spacing:4px;" required />
+        </div>
+        <button type="submit" class="btn-sm btn-gold" style="width:100%; padding:11px; font-size:14px;">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ADICIONAR / EDITAR PRODUTO ================= -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="productModalTitle">Novo Produto</h3>
+        <button class="close-btn" style="background:var(--bg-soft); color:var(--espresso);" onclick="closeProductModal()">✕</button>
+      </div>
+      <form onsubmit="saveProductForm(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <input type="hidden" id="editProdId" />
+        <div class="field">
+          <label for="fName">Nome do Produto *</label>
+          <input type="text" id="fName" placeholder="Ex: Luna Radiante" required />
+        </div>
+        <div class="field">
+          <label for="fBrand">Marca *</label>
+          <input type="text" id="fBrand" placeholder="Ex: Natura, O Boticário, Eudora..." required />
+        </div>
+        <div class="field">
+          <label for="fCategory">Categoria *</label>
+          <select id="fCategory">
+            <option value="Perfumes Femininos">Perfumes Femininos</option>
+            <option value="Perfumes Masculinos">Perfumes Masculinos</option>
+            <option value="Autocuidado">Autocuidado</option>
+            <option value="Infantil">Infantil</option>
+          </select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="field">
+            <label for="fPrice">Preço (R$) *</label>
+            <input type="number" step="0.01" min="0" id="fPrice" placeholder="120.00" required />
+          </div>
+          <div class="field">
+            <label for="fVolume">Volume / Detalhe</label>
+            <input type="text" id="fVolume" placeholder="Ex: 75ml" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Foto do Produto (Galeria do Celular / PC)</label>
+          <input type="file" id="fPhotoFile" accept="image/*" onchange="processProductImage(event)" />
+          <div id="fPhotoPreviewWrap" style="display:none; margin-top:8px; align-items:center; gap:10px;">
+            <img id="fPhotoPreview" src="" alt="Prévia" style="width:56px; height:56px; object-fit:cover; border-radius:10px; border:1px solid var(--border);" />
+            <button type="button" class="btn-sm btn-danger" onclick="removeFormPhoto()">Remover foto</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-sm btn-gold" style="padding:11px; font-size:14px; margin-top:4px;">Salvar Produto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ================= DADOS INICIAIS (72 PRODUTOS DO CATÁLOGO) =================
+    const STORAGE_KEY_PRODUCTS = "amaral_essencias_products_v1";
+    const STORAGE_KEY_PHONE = "amaral_essencias_phone_v1";
+    const ADM_PIN = "310424";
+    const DEFAULT_PHONE = "5581997957898";
+
+    const DEFAULT_PRODUCTS = [
+      // 1. Perfumes Femininos (30 itens)
+      { id: "p1", category: "Perfumes Femininos", brand: "Natura", name: "Luna Radiante", price: 120.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p2", category: "Perfumes Femininos", brand: "Natura", name: "Luna Tradicional", price: 120.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p3", category: "Perfumes Femininos", brand: "Natura", name: "Luna Divina", price: 120.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p4", category: "Perfumes Femininos", brand: "Natura", name: "Luna Absoluta", price: 120.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p5", category: "Perfumes Femininos", brand: "Natura", name: "Luna Intenso", price: 140.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p6", category: "Perfumes Femininos", brand: "O Boticário", name: "Botica 214 Golden Gardênia", price: 240.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p7", category: "Perfumes Femininos", brand: "Natura", name: "Essencial Exclusivo Floral", price: 190.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p8", category: "Perfumes Femininos", brand: "Natura", name: "Essencial Oud", price: 190.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p9", category: "Perfumes Femininos", brand: "Natura", name: "Essencial Exclusivo", price: 190.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p10", category: "Perfumes Femininos", brand: "Natura", name: "Essencial Tradicional", price: 190.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p11", category: "Perfumes Femininos", brand: "Natura", name: "Essencial Safran", price: 190.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p12", category: "Perfumes Femininos", brand: "Natura", name: "Essencial Atrai", price: 190.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p13", category: "Perfumes Femininos", brand: "Natura", name: "Una Tradicional", price: 220.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p14", category: "Perfumes Femininos", brand: "Natura", name: "Una Nude", price: 220.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p15", category: "Perfumes Femininos", brand: "Natura", name: "Una Blush", price: 220.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p16", category: "Perfumes Femininos", brand: "Eudora", name: "Kissme Now", price: 90.00, volume: "50ml", soldOut: false, image: "" },
+      { id: "p17", category: "Perfumes Femininos", brand: "Eudora", name: "Kissme Again", price: 90.00, volume: "50ml", soldOut: false, image: "" },
+      { id: "p18", category: "Perfumes Femininos", brand: "Eudora", name: "La Victorie", price: 250.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p19", category: "Perfumes Femininos", brand: "O Boticário", name: "Egeo Dolce", price: 160.00, volume: "90ml", soldOut: false, image: "" },
+      { id: "p20", category: "Perfumes Femininos", brand: "O Boticário", name: "Egeo Choc", price: 160.00, volume: "90ml", soldOut: false, image: "" },
+      { id: "p21", category: "Perfumes Femininos", brand: "O Boticário", name: "Coffee Duo Woman", price: 200.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p22", category: "Perfumes Femininos", brand: "O Boticário", name: "Floratta Rose", price: 200.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p23", category: "Perfumes Femininos", brand: "O Boticário", name: "Floratta Red Passion", price: 200.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p24", category: "Perfumes Femininos", brand: "O Boticário", name: "Floratta Red", price: 200.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p25", category: "Perfumes Femininos", brand: "Natura", name: "Ilía Tradicional", price: 140.00, volume: "50ml", soldOut: false, image: "" },
+      { id: "p26", category: "Perfumes Femininos", brand: "Eudora", name: "Royal", price: 130.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p27", category: "Perfumes Femininos", brand: "O Boticário", name: "Glamour Intense", price: 190.00, volume: "75ml", soldOut: false, image: "" },
+      { id: "p28", category: "Perfumes Femininos", brand: "O Boticário", name: "Liz Tradicional", price: 175.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p29", category: "Perfumes Femininos", brand: "O Boticário", name: "Her Code Touch", price: 220.00, volume: "50ml", soldOut: false, image: "" },
+      { id: "p30", category: "Perfumes Femininos", brand: "O Boticário", name: "Floratta Rose (Edição Clássica)", price: 165.00, volume: "75ml", soldOut: false, image: "" },
+
+      // 2. Perfumes Masculinos (24 itens)
+      { id: "p31", category: "Perfumes Masculinos", brand: "Natura", name: "Kaiak Oceano", price: 126.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p32", category: "Perfumes Masculinos", brand: "Natura", name: "Kaiak Pulso", price: 126.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p33", category: "Perfumes Masculinos", brand: "Natura", name: "Kaiak Extremo", price: 126.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p34", category: "Perfumes Masculinos", brand: "Natura", name: "Kaiak Aventura", price: 126.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p35", category: "Perfumes Masculinos", brand: "Natura", name: "Kaiak Urbe", price: 126.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p36", category: "Perfumes Masculinos", brand: "Natura", name: "Kaiak Tradicional", price: 126.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p37", category: "Perfumes Masculinos", brand: "Natura", name: "Homem Tradicional", price: 160.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p38", category: "Perfumes Masculinos", brand: "Natura", name: "Homem Essence", price: 170.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p39", category: "Perfumes Masculinos", brand: "Natura", name: "Homem Sagaz", price: 170.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p40", category: "Perfumes Masculinos", brand: "Natura", name: "Homem Identidad", price: 170.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p41", category: "Perfumes Masculinos", brand: "Natura", name: "Homem Dom", price: 170.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p42", category: "Perfumes Masculinos", brand: "Natura", name: "Homem Cor.agio", price: 225.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p43", category: "Perfumes Masculinos", brand: "O Boticário", name: "Malbec Pure Gold", price: 240.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p44", category: "Perfumes Masculinos", brand: "O Boticário", name: "Malbec Gold", price: 240.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p45", category: "Perfumes Masculinos", brand: "O Boticário", name: "Malbec Tradicional", price: 210.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p46", category: "Perfumes Masculinos", brand: "O Boticário", name: "Egeo Bomb Black", price: 160.00, volume: "90ml", soldOut: false, image: "" },
+      { id: "p47", category: "Perfumes Masculinos", brand: "O Boticário", name: "Egeo Spicy Vibe", price: 160.00, volume: "90ml", soldOut: false, image: "" },
+      { id: "p48", category: "Perfumes Masculinos", brand: "O Boticário", name: "Arbo", price: 160.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p49", category: "Perfumes Masculinos", brand: "Eudora", name: "Royal Masculino", price: 130.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p50", category: "Perfumes Masculinos", brand: "Eudora", name: "Pulse Intense", price: 95.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p51", category: "Perfumes Masculinos", brand: "O Boticário", name: "Celebre Agora", price: 115.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p52", category: "Perfumes Masculinos", brand: "O Boticário", name: "The Blend", price: 350.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p53", category: "Perfumes Masculinos", brand: "O Boticário", name: "Coffee Man Seduction", price: 210.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p54", category: "Perfumes Masculinos", brand: "O Boticário", name: "Uomini", price: 200.00, volume: "100ml", soldOut: false, image: "" },
+
+      // 3. Autocuidado (14 itens)
+      { id: "p55", category: "Autocuidado", brand: "Avon", name: "Hidratante Care Aveia e Baunilha", price: 30.00, volume: "700ml", soldOut: false, image: "" },
+      { id: "p56", category: "Autocuidado", brand: "Avon", name: "Sabonete Íntimo Care Intimate", price: 15.00, volume: "250ml", soldOut: false, image: "" },
+      { id: "p57", category: "Autocuidado", brand: "Natura", name: "Body Splash Tododia", price: 60.00, volume: "200ml", soldOut: false, image: "" },
+      { id: "p58", category: "Autocuidado", brand: "Natura", name: "Hidratante Corporal Tododia", price: 50.00, volume: "400ml", soldOut: false, image: "" },
+      { id: "p59", category: "Autocuidado", brand: "Natura", name: "Sabonete em Barra Tododia (5 un.)", price: 30.00, volume: "5x90g", soldOut: false, image: "" },
+      { id: "p60", category: "Autocuidado", brand: "Avon", name: "Gel de Limpeza Facial Care", price: 16.00, volume: "120g", soldOut: false, image: "" },
+      { id: "p61", category: "Autocuidado", brand: "Barbour's", name: "Body Splash Barbour's Feminino", price: 45.00, volume: "200ml", soldOut: false, image: "" },
+      { id: "p62", category: "Autocuidado", brand: "Avon", name: "Body Splash Aquavibe", price: 28.00, volume: "250ml", soldOut: false, image: "" },
+      { id: "p63", category: "Autocuidado", brand: "O Boticário", name: "Her Code Body Splash", price: 95.00, volume: "200ml", soldOut: false, image: "" },
+      { id: "p64", category: "Autocuidado", brand: "Natura", name: "Body Splash Iluminador Luna Absoluta", price: 60.00, volume: "200ml", soldOut: false, image: "" },
+      { id: "p65", category: "Autocuidado", brand: "O Boticário", name: "Body Splash Cuide-se Bem Cereja de Fases", price: 90.00, volume: "200ml", soldOut: false, image: "" },
+      { id: "p66", category: "Autocuidado", brand: "Barbour's", name: "Body Splash Barbour's Homme", price: 45.00, volume: "200ml", soldOut: false, image: "" },
+      { id: "p67", category: "Autocuidado", brand: "Natura", name: "Kit Shampoo + Condicionador Lumina", price: 85.00, volume: "2x300ml", soldOut: false, image: "" },
+      { id: "p68", category: "Autocuidado", brand: "Eudora", name: "Kit Shampoo + Condicionador Siàge", price: 85.00, volume: "250ml + 200ml", soldOut: false, image: "" },
+
+      // 4. Infantil (6 itens)
+      { id: "p69", category: "Infantil", brand: "Natura", name: "Sabonete em Barra Naturé (5 un.)", price: 27.00, volume: "5x90g", soldOut: false, image: "" },
+      { id: "p70", category: "Infantil", brand: "Natura", name: "Sabonete Líquido Mamãe e Bebê", price: 45.00, volume: "200ml", soldOut: false, image: "" },
+      { id: "p71", category: "Infantil", brand: "O Boticário", name: "Colônia Blosson Kids", price: 110.00, volume: "200ml", soldOut: false, image: "" },
+      { id: "p72", category: "Infantil", brand: "Natura", name: "Água de Colônia Naturé", price: 66.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p73", category: "Infantil", brand: "O Boticário", name: "Colônia Sophie Toy Story", price: 100.00, volume: "100ml", soldOut: false, image: "" },
+      { id: "p74", category: "Infantil", brand: "O Boticário", name: "Kit Colônia Blosson Kids", price: 180.00, volume: "Kit", soldOut: false, image: "" }
+    ];
+
+    const CATEGORIES = ["Todos", "Perfumes Femininos", "Perfumes Masculinos", "Autocuidado", "Infantil"];
+    const BRANDS = ["Todas", "Natura", "O Boticário", "Eudora", "Avon", "Barbour's"];
+
+    // ================= ESTADO DA APLICAÇÃO =================
+    let products = loadProducts();
+    let storePhone = loadPhone();
+    let currentCategory = "Todos";
+    let currentBrand = "Todas";
+    let searchQuery = "";
+    let cart = {}; // { productId: quantity }
+    let isAdm = false;
+    let tempFormImage = "";
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    }
+
+    function persistProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+      } catch (e) {
+        showToast("Limite de armazenamento atingido. Use fotos menores.", true);
+      }
+    }
+
+    function loadPhone() {
+      try {
+        return localStorage.getItem(STORAGE_KEY_PHONE) || DEFAULT_PHONE;
+      } catch (e) {
+        return DEFAULT_PHONE;
+      }
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show" + (isError ? " error" : "");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2800);
+    }
+
+    // ================= ILUSTRAÇÃO SVG POR CATEGORIA =================
+    function getCategorySVG(category) {
+      if (category === "Perfumes Masculinos") {
+        return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <rect x="24" y="8" width="16" height="8" rx="2" fill="#2C221E"/>
+          <rect x="27" y="16" width="10" height="5" fill="#B8860B"/>
+          <rect x="16" y="21" width="32" height="35" rx="6" fill="#FFFFFF" stroke="#B8860B" stroke-width="2"/>
+          <rect x="21" y="29" width="22" height="16" rx="2" fill="#FAF6F0" stroke="#E8DFD3"/>
+          <circle cx="32" cy="37" r="3" fill="#B8860B"/>
+        </svg>`;
+      }
+      if (category === "Autocuidado") {
+        return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <path d="M27 10H37V15H27V10Z" fill="#B8860B"/>
+          <path d="M20 20C20 17.2386 22.2386 15 25 15H39C41.7614 15 44 17.2386 44 20V50C44 53.3137 41.3137 56 38 56H26C22.6863 56 20 53.3137 20 50V20Z" fill="#FFFFFF" stroke="#B8860B" stroke-width="2"/>
+          <path d="M32 28C32 28 26 34.5 26 38.5C26 41.8137 28.6863 44.5 32 44.5C35.3137 44.5 38 41.8137 38 38.5C38 34.5 32 28 32 28Z" fill="#DFC382"/>
+        </svg>`;
+      }
+      if (category === "Infantil") {
+        return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="14" r="6" fill="#DFC382" stroke="#B8860B" stroke-width="2"/>
+          <rect x="19" y="22" width="26" height="33" rx="11" fill="#FFFFFF" stroke="#B8860B" stroke-width="2"/>
+          <path d="M32 31L33.8 34.7L38 35.3L35 38.2L35.7 42.3L32 40.4L28.3 42.3L29 38.2L26 35.3L30.2 34.7L32 31Z" fill="#B8860B"/>
+        </svg>`;
+      }
+      // Perfumes Femininos (padrão)
+      return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+        <rect x="26" y="8" width="12" height="8" rx="3" fill="#B8860B"/>
+        <rect x="28" y="16" width="8" height="4" fill="#2C221E"/>
+        <path d="M22 20H42L46 32C47.5 36.5 47 42 44.5 46L41 53C40.2 54.8 38.4 56 36.4 56H27.6C25.6 56 23.8 54.8 23 53L19.5 46C17 42 16.5 36.5 18 32L22 20Z" fill="#FFFFFF" stroke="#B8860B" stroke-width="2"/>
+        <circle cx="32" cy="38" r="5" fill="#FAF6F0" stroke="#B8860B" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    // ================= RENDERIZAÇÃO DE FILTROS E PRODUTOS =================
+    function renderFilters() {
+      const catEl = document.getElementById("categoryTabs");
+      catEl.innerHTML = CATEGORIES.map(cat => `
+        <button class="tab-btn ${currentCategory === cat ? "active" : ""}" onclick="setCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join("");
+
+      const brandEl = document.getElementById("brandPills");
+      brandEl.innerHTML = BRANDS.map(b => `
+        <button class="brand-pill ${currentBrand === b ? "active" : ""}" onclick="setBrand('${b.replace("'", "\\'")}')">
+          ${b}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function setBrand(brand) {
+      currentBrand = brand;
+      renderFilters();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      currentCategory = "Todos";
+      currentBrand = "Todas";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const emptyBox = document.getElementById("emptyBox");
+      const titleEl = document.getElementById("sectionTitle");
+      const countEl = document.getElementById("itemsCounter");
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "Todos" || p.category === currentCategory;
+        const matchBrand = currentBrand === "Todas" || p.brand.toLowerCase() === currentBrand.toLowerCase();
+        const matchSearch = !searchQuery ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.brand.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchBrand && matchSearch;
+      });
+
+      titleEl.textContent = currentCategory === "Todos" ? "Catálogo Completo" : currentCategory;
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "itens"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyBox.style.display = "block";
+        return;
+      }
+
+      emptyBox.style.display = "none";
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const mediaContent = p.image
+          ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+          : getCategorySVG(p.category);
+
+        let actionHtml = "";
+        if (p.soldOut) {
+          actionHtml = `<button class="add-btn" disabled>Indisponível</button>`;
+        } else if (qty > 0) {
+          actionHtml = `
+            <div class="qty-stepper">
+              <button onclick="updateCartQty('${p.id}', -1)" aria-label="Diminuir">−</button>
+              <span>${qty} na sacola</span>
+              <button class="plus" onclick="updateCartQty('${p.id}', 1)" aria-label="Aumentar">+</button>
+            </div>
+          `;
+        } else {
+          actionHtml = `<button class="add-btn" onclick="addToCart('${p.id}')">+ Adicionar</button>`;
+        }
+
+        const admControls = isAdm ? `
+          <div class="card-adm-controls">
+            <button onclick="toggleSoldOut('${p.id}')" style="color:${p.soldOut ? '#1EBE5D' : '#C53030'};">
+              ${p.soldOut ? "✓ Reativar" : "✕ Esgotado"}
+            </button>
+            <button onclick="openProductModal('${p.id}')">✎ Editar</button>
+            <button onclick="deleteProduct('${p.id}')" style="grid-column: span 2; color:#C53030;">Excluir Produto</button>
+          </div>
+        ` : "";
+
+        return `
+          <article class="card ${p.soldOut ? "sold-out" : ""}">
+            <div class="card-media">
+              <span class="brand-tag">${p.brand}</span>
+              ${mediaContent}
+              ${p.soldOut ? `<div class="sold-out-badge"><span>ESGOTADO</span></div>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${p.category}</div>
+              <h3 class="card-name">${p.name}</h3>
+              ${p.volume ? `<div class="card-vol">${p.volume}</div>` : ""}
+              <div class="card-footer">
+                <div class="card-price">${formatBRL(p.price)}</div>
+                ${actionHtml}
+                ${admControls}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ================= CARRINHO & CHECKOUT WHATSAPP =================
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod || prod.soldOut) return;
+      cart[id] = (cart[id] || 0) + 1;
+      syncCartUI();
+      renderProducts();
+      showToast(`${prod.name} adicionado à sacola!`);
+    }
+
+    function updateCartQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) {
+        delete cart[id];
+      }
+      syncCartUI();
+      renderProducts();
+    }
+
+    function syncCartUI() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      const items = [];
+
+      Object.keys(cart).forEach(id => {
+        const prod = products.find(p => p.id === id);
+        if (prod && !prod.soldOut) {
+          const q = cart[id];
+          totalQty += q;
+          totalPrice += prod.price * q;
+          items.push({ prod, qty: q });
+        } else {
+          delete cart[id];
+        }
+      });
+
+      document.getElementById("topBadge").textContent = totalQty;
+      document.getElementById("floatBadge").textContent = totalQty;
+      document.getElementById("floatTotal").textContent = formatBRL(totalPrice);
+      document.getElementById("drawerTotal").textContent = formatBRL(totalPrice);
+
+      const floatBar = document.getElementById("floatingCart");
+      if (totalQty > 0) {
+        floatBar.classList.add("visible");
+      } else {
+        floatBar.classList.remove("visible");
+      }
+
+      const listContainer = document.getElementById("cartItemsContainer");
+      const checkoutBox = document.getElementById("checkoutBox");
+      const drawerFooter = document.getElementById("drawerFooter");
+
+      if (items.length === 0) {
+        listContainer.innerHTML = `
+          <div class="empty-box">
+            <p style="font-weight:700;">Sua sacola está vazia</p>
+            <p style="font-size:13px; color:var(--espresso-muted); margin-top:4px;">Escolha seus perfumes e cosméticos no catálogo.</p>
+          </div>
+        `;
+        checkoutBox.style.display = "none";
+        drawerFooter.style.display = "none";
+      } else {
+        listContainer.innerHTML = items.map(({ prod, qty }) => `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${prod.name}</div>
+              <div class="cart-item-sub">${prod.brand} • ${formatBRL(prod.price * qty)}</div>
+            </div>
+            <div class="cart-item-actions">
+              <button onclick="updateCartQty('${prod.id}', -1)">−</button>
+              <span style="font-size:13px; font-weight:700; min-width:18px; text-align:center;">${qty}</span>
+              <button onclick="updateCartQty('${prod.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+        checkoutBox.style.display = "flex";
+        drawerFooter.style.display = "block";
+      }
+    }
+
+    function openCart() {
+      syncCartUI();
+      document.getElementById("cartBackdrop").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartBackdrop").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+    }
+
+    function sendOrderWhatsApp() {
+      const neighborhood = document.getElementById("custNeighborhood").value.trim();
+      const street = document.getElementById("custStreet").value.trim();
+      const name = document.getElementById("custName").value.trim();
+
+      if (!neighborhood || !street) {
+        showToast("Por favor, preencha seu Bairro e Rua.", true);
+        if (!neighborhood) document.getElementById("custNeighborhood").focus();
+        else document.getElementById("custStreet").focus();
+        return;
+      }
+
+      let total = 0;
+      const lines = [];
+
+      Object.keys(cart).forEach(id => {
+        const prod = products.find(p => p.id === id);
+        if (prod && !prod.soldOut) {
+          const qty = cart[id];
+          const subtotal = prod.price * qty;
+          total += subtotal;
+          lines.push(`- ${qty}x ${prod.name} (${formatBRL(subtotal)})`);
+        }
+      });
+
+      if (lines.length === 0) return;
+
+      const greeting = name
+        ? `Olá, Amaral Essências! Meu nome é ${name} e tenho interesse nos produtos:`
+        : `Olá, Amaral Essências! Tenho interesse nos produtos:`;
+
+      const message =
+`${greeting}
+${lines.join("\n")}
+Total estimado: ${formatBRL(total)}
+
+Moro no bairro ${neighborhood} e na rua ${street}. Como podemos prosseguir?`;
+
+      const cleanPhone = (storePhone || DEFAULT_PHONE).replace(/\D/g, "");
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    // ================= MODO ADM (SENHA: 310424) =================
+    function handleAdmButton() {
+      if (isAdm) {
+        document.getElementById("admBar").scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("admPassInput").value = "";
+        document.getElementById("loginModal").classList.add("open");
+        setTimeout(() => document.getElementById("admPassInput").focus(), 100);
+      }
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("open");
+    }
+
+    function verifyAdmPassword(e) {
+      e.preventDefault();
+      const val = document.getElementById("admPassInput").value.trim();
+      if (val === ADM_PIN) {
+        isAdm = true;
+        closeLoginModal();
+        document.getElementById("admBar").classList.add("visible");
+        document.getElementById("admPhoneInput").value = storePhone;
+        document.getElementById("admFooterText").textContent = "ADM Ativo";
+        renderProducts();
+        showToast("Modo ADM desbloqueado!");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showToast("Senha incorreta!", true);
+      }
+    }
+
+    function logoutAdm() {
+      isAdm = false;
+      document.getElementById("admBar").classList.remove("visible");
+      document.getElementById("admFooterText").textContent = "Área do ADM";
+      renderProducts();
+      showToast("Você saiu do Modo ADM.");
+    }
+
+    function savePhone() {
+      const raw = document.getElementById("admPhoneInput").value.replace(/\D/g, "");
+      if (raw.length < 10) {
+        showToast("Digite um número válido com DDD.", true);
+        return;
+      }
+      storePhone = raw;
+      localStorage.setItem(STORAGE_KEY_PHONE, storePhone);
+      showToast("Número do WhatsApp atualizado!");
+    }
+
+    function toggleSoldOut(id) {
+      const idx = products.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      products[idx].soldOut = !products[idx].soldOut;
+      if (products[idx].soldOut && cart[id]) {
+        delete cart[id];
+      }
+      persistProducts();
+      syncCartUI();
+      renderProducts();
+      showToast(products[idx].soldOut ? "Marcado como ESGOTADO." : "Produto reativado!");
+    }
+
+    function deleteProduct(id) {
+      const idx = products.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const name = products[idx].name;
+      products.splice(idx, 1);
+      delete cart[id];
+      persistProducts();
+      syncCartUI();
+      renderProducts();
+      showToast(`"${name}" removido.`);
+    }
+
+    function openProductModal(id = null) {
+      const modal = document.getElementById("productModal");
+      const title = document.getElementById("productModalTitle");
+      document.getElementById("fPhotoFile").value = "";
+
+      if (id) {
+        const p = products.find(item => item.id === id);
+        if (!p) return;
+        title.textContent = "Editar Produto";
+        document.getElementById("editProdId").value = p.id;
+        document.getElementById("fName").value = p.name;
+        document.getElementById("fBrand").value = p.brand;
+        document.getElementById("fCategory").value = p.category;
+        document.getElementById("fPrice").value = p.price;
+        document.getElementById("fVolume").value = p.volume || "";
+        tempFormImage = p.image || "";
+      } else {
+        title.textContent = "Adicionar Novo Produto";
+        document.getElementById("editProdId").value = "";
+        document.getElementById("fName").value = "";
+        document.getElementById("fBrand").value = "";
+        document.getElementById("fCategory").value = "Perfumes Femininos";
+        document.getElementById("fPrice").value = "";
+        document.getElementById("fVolume").value = "";
+        tempFormImage = "";
+      }
+
+      updateFormPhotoPreview();
+      modal.classList.add("open");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    function updateFormPhotoPreview() {
+      const wrap = document.getElementById("fPhotoPreviewWrap");
+      const img = document.getElementById("fPhotoPreview");
+      if (tempFormImage) {
+        img.src = tempFormImage;
+        wrap.style.display = "flex";
+      } else {
+        img.src = "";
+        wrap.style.display = "none";
+      }
+    }
+
+    function removeFormPhoto() {
+      tempFormImage = "";
+      document.getElementById("fPhotoFile").value = "";
+      updateFormPhotoPreview();
+    }
+
+    function processProductImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxSize = 360;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          tempFormImage = canvas.toDataURL("image/jpeg", 0.72);
+          updateFormPhotoPreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editProdId").value;
+      const name = document.getElementById("fName").value.trim();
+      const brand = document.getElementById("fBrand").value.trim();
+      const category = document.getElementById("fCategory").value;
+      const price = parseFloat(document.getElementById("fPrice").value) || 0;
+      const volume = document.getElementById("fVolume").value.trim();
+
+      if (id) {
+        const idx = products.findIndex(p => p.id === id);
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            name,
+            brand,
+            category,
+            price,
+            volume,
+            image: tempFormImage
+          };
+        }
+        showToast("Produto atualizado!");
+      } else {
+        products.unshift({
+          id: "p_" + Date.now(),
+          name,
+          brand,
+          category,
+          price,
+          volume,
+          soldOut: false,
+          image: tempFormImage
+        });
+        showToast("Novo produto adicionado!");
+      }
+
+      persistProducts();
+      syncCartUI();
+      renderProducts();
+      closeProductModal();
+    }
+
+    function exportBackup() {
+      const dataStr = JSON.stringify({ phone: storePhone, products }, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "backup-amaral-essencias.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup baixado!");
+    }
+
+    function triggerImport() {
+      document.getElementById("importFileInput").click();
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.products)) {
+            products = data.products;
+            persistProducts();
+          }
+          if (data.phone) {
+            storePhone = data.phone;
+            localStorage.setItem(STORAGE_KEY_PHONE, storePhone);
+            document.getElementById("admPhoneInput").value = storePhone;
+          }
+          renderProducts();
+          showToast("Catálogo restaurado com sucesso!");
+        } catch (err) {
+          showToast("Arquivo de backup inválido.", true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ================= INICIALIZAÇÃO IMEDIATA =================
+    renderFilters();
+    renderProducts();
+    syncCartUI();
+  </script>
+</body>
+</html>
+```
